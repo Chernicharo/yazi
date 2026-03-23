@@ -91,7 +91,7 @@ impl UserData for File {
 		methods.add_method("icon", |_, me, ()| {
 			use crate::Icon;
 			// TODO: use a cache
-			Ok(yazi_config::THEME.icon.matches(me, false).map(Icon::from))
+			Ok(yazi_config::THEME.read().icon.matches(me, false).map(|i| Icon::from(i.clone())))
 		});
 	}
 }

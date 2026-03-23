@@ -16,6 +16,7 @@ impl<'a> Cmp<'a> {
 
 impl Widget for Cmp<'_> {
 	fn render(self, rect: Rect, buf: &mut Buffer) {
+		let theme = THEME.read();
 		let items: Vec<_> = self
 			.core
 			.cmp
@@ -23,14 +24,14 @@ impl Widget for Cmp<'_> {
 			.iter()
 			.enumerate()
 			.map(|(i, x)| {
-				let icon = if x.is_dir { &THEME.cmp.icon_folder } else { &THEME.cmp.icon_file };
+				let icon = if x.is_dir { &theme.cmp.icon_folder } else { &theme.cmp.icon_file };
 				let slash = if x.is_dir { MAIN_SEPARATOR_STR } else { "" };
 
 				let mut item = ListItem::new(format!(" {icon} {}{slash}", x.name.display()));
 				if i == self.core.cmp.rel_cursor() {
-					item = item.style(THEME.cmp.active);
+					item = item.style(theme.cmp.active);
 				} else {
-					item = item.style(THEME.cmp.inactive);
+					item = item.style(theme.cmp.inactive);
 				}
 
 				item
@@ -54,7 +55,7 @@ impl Widget for Cmp<'_> {
 
 		yazi_widgets::Clear.render(area, buf);
 		List::new(items)
-			.block(Block::bordered().border_type(BorderType::Rounded).border_style(THEME.cmp.border))
+			.block(Block::bordered().border_type(BorderType::Rounded).border_style(theme.cmp.border))
 			.render(area, buf);
 	}
 }

@@ -17,10 +17,11 @@ impl Widget for Input<'_> {
 
 		yazi_widgets::Clear.render(area, buf);
 
+		let theme = THEME.read();
 		Block::bordered()
 			.border_type(BorderType::Rounded)
-			.border_style(THEME.input.border)
-			.title(Line::styled(&input.title, THEME.input.title))
+			.border_style(theme.input.border)
+			.title(Line::styled(&input.title, theme.input.title))
 			.render(area, buf);
 
 		input.render(area.inner(Margin::new(1, 1)), buf);

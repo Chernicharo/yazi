@@ -32,7 +32,8 @@ pub fn compose() -> Composer<ComposerGet, ComposerSet> {
 
 fn app() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let a = &THEME.app;
+		let theme = THEME.read();
+		let a = &theme.app;
 		match key {
 			b"overall" => Style::from(a.overall).into_lua(lua),
 
@@ -47,7 +48,8 @@ fn app() -> Composer<ComposerGet, ComposerSet> {
 
 fn mgr() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let m = &THEME.mgr;
+		let theme = THEME.read();
+		let m = &theme.mgr;
 		match key {
 			b"cwd" => Style::from(m.cwd).into_lua(lua),
 
@@ -81,7 +83,8 @@ fn mgr() -> Composer<ComposerGet, ComposerSet> {
 
 fn tabs() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.tabs;
+		let theme = THEME.read();
+		let t = &theme.tabs;
 		match key {
 			b"active" => Style::from(t.active).into_lua(lua),
 			b"inactive" => Style::from(t.inactive).into_lua(lua),
@@ -110,7 +113,8 @@ fn tabs() -> Composer<ComposerGet, ComposerSet> {
 
 fn mode() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.mode;
+		let theme = THEME.read();
+		let t = &theme.mode;
 		match key {
 			b"normal_main" => Style::from(t.normal_main).into_lua(lua),
 			b"normal_alt" => Style::from(t.normal_alt).into_lua(lua),
@@ -132,7 +136,8 @@ fn mode() -> Composer<ComposerGet, ComposerSet> {
 
 fn indicator() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.indicator;
+		let theme = THEME.read();
+		let t = &theme.indicator;
 		match key {
 			b"parent" => Style::from(t.parent).into_lua(lua),
 			b"current" => Style::from(t.current).into_lua(lua),
@@ -155,7 +160,8 @@ fn indicator() -> Composer<ComposerGet, ComposerSet> {
 
 fn status() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.status;
+		let theme = THEME.read();
+		let t = &theme.status;
 		match key {
 			b"overall" => Style::from(t.overall).into_lua(lua),
 			b"sep_left" => lua
@@ -192,7 +198,8 @@ fn status() -> Composer<ComposerGet, ComposerSet> {
 
 fn which() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.which;
+		let theme = THEME.read();
+		let t = &theme.which;
 		match key {
 			b"cols" => t.cols.into_lua(lua),
 			b"mask" => Style::from(t.mask).into_lua(lua),
@@ -214,7 +221,8 @@ fn which() -> Composer<ComposerGet, ComposerSet> {
 
 fn confirm() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.confirm;
+		let theme = THEME.read();
+		let t = &theme.confirm;
 		match key {
 			b"border" => Style::from(t.border).into_lua(lua),
 			b"title" => Style::from(t.title).into_lua(lua),
@@ -241,7 +249,8 @@ fn confirm() -> Composer<ComposerGet, ComposerSet> {
 
 fn spot() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.spot;
+		let theme = THEME.read();
+		let t = &theme.spot;
 		match key {
 			b"border" => Style::from(t.border).into_lua(lua),
 			b"title" => Style::from(t.title).into_lua(lua),
@@ -260,7 +269,8 @@ fn spot() -> Composer<ComposerGet, ComposerSet> {
 
 fn notify() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.notify;
+		let theme = THEME.read();
+		let t = &theme.notify;
 		match key {
 			b"title_info" => Style::from(t.title_info).into_lua(lua),
 			b"title_warn" => Style::from(t.title_warn).into_lua(lua),
@@ -281,7 +291,8 @@ fn notify() -> Composer<ComposerGet, ComposerSet> {
 
 fn pick() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.pick;
+		let theme = THEME.read();
+		let t = &theme.pick;
 		match key {
 			b"border" => Style::from(t.border).into_lua(lua),
 			b"active" => Style::from(t.active).into_lua(lua),
@@ -298,7 +309,8 @@ fn pick() -> Composer<ComposerGet, ComposerSet> {
 
 fn input() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.input;
+		let theme = THEME.read();
+		let t = &theme.input;
 		match key {
 			b"border" => Style::from(t.border).into_lua(lua),
 			b"title" => Style::from(t.title).into_lua(lua),
@@ -316,7 +328,8 @@ fn input() -> Composer<ComposerGet, ComposerSet> {
 
 fn cmp() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.cmp;
+		let theme = THEME.read();
+		let t = &theme.cmp;
 		match key {
 			b"border" => Style::from(t.border).into_lua(lua),
 			b"active" => Style::from(t.active).into_lua(lua),
@@ -337,7 +350,8 @@ fn cmp() -> Composer<ComposerGet, ComposerSet> {
 
 fn tasks() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.tasks;
+		let theme = THEME.read();
+		let t = &theme.tasks;
 		match key {
 			b"border" => Style::from(t.border).into_lua(lua),
 			b"title" => Style::from(t.title).into_lua(lua),
@@ -354,7 +368,8 @@ fn tasks() -> Composer<ComposerGet, ComposerSet> {
 
 fn help() -> Composer<ComposerGet, ComposerSet> {
 	fn get(lua: &Lua, key: &[u8]) -> mlua::Result<Value> {
-		let t = &THEME.help;
+		let theme = THEME.read();
+		let t = &theme.help;
 		match key {
 			b"on" => Style::from(t.on).into_lua(lua),
 			b"run" => Style::from(t.run).into_lua(lua),

@@ -5,7 +5,7 @@ use mlua::{UserData, UserDataFields, Value};
 use crate::{Style, cached_field};
 
 pub struct Icon {
-	inner: &'static yazi_config::Icon,
+	inner: yazi_config::Icon,
 
 	v_text:  Option<Value>,
 	v_style: Option<Value>,
@@ -14,11 +14,11 @@ pub struct Icon {
 impl Deref for Icon {
 	type Target = yazi_config::Icon;
 
-	fn deref(&self) -> &Self::Target { self.inner }
+	fn deref(&self) -> &Self::Target { &self.inner }
 }
 
-impl From<&'static yazi_config::Icon> for Icon {
-	fn from(icon: &'static yazi_config::Icon) -> Self {
+impl From<yazi_config::Icon> for Icon {
+	fn from(icon: yazi_config::Icon) -> Self {
 		Self { inner: icon, v_text: None, v_style: None }
 	}
 }

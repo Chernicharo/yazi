@@ -4,12 +4,13 @@ yazi_macro::mod_flat!(icon layout pattern platform preset priority style utils y
 
 use std::io::{Read, Write};
 
+use parking_lot::RwLock;
 use yazi_shared::{RoCell, SyncCell};
 use yazi_tty::TTY;
 
 pub static YAZI: RoCell<yazi::Yazi> = RoCell::new();
 pub static KEYMAP: RoCell<keymap::Keymap> = RoCell::new();
-pub static THEME: RoCell<theme::Theme> = RoCell::new();
+pub static THEME: RoCell<RwLock<theme::Theme>> = RoCell::new();
 pub static LAYOUT: SyncCell<Layout> = SyncCell::new(Layout::default());
 
 pub fn init() -> anyhow::Result<()> {
@@ -55,7 +56,35 @@ fn try_init_flavor(light: bool, merge: bool) -> anyhow::Result<()> {
 		preset = error_with_input(preset.deserialize_over_with(theme), &theme_str)?;
 	}
 
-	THEME.init(preset.reshape(light)?);
+	THEME.init(RwLock::new(preset.reshape(light)?));
+	Ok(())
+}
+
+pub fn reload_flavor(name: &str, light: bool) -> anyhow::Result<()> {
+	if let Err(e) = try_reload_flavor(name, light) {
+		wait_for_key(e)?;
+	}
+	Ok(())
+}
+
+fn try_reload_flavor(name: &str, light: bool) -> anyhow::Result<()> {
+	let mut preset = Preset::theme(light)?;
+
+	let theme_str = theme::Theme::read()?;
+	let theme = toml::de::DeTable::parse(&theme_str)?;
+
+	let flavor = if name.is_empty() {
+		theme::Flavor::from_theme(&theme, &theme_str)?
+	} else {
+		theme::Flavor { dark: name.to_string(), light: name.to_string() }
+	};
+
+	let flavor_str = flavor.read(light)?;
+
+	preset = preset.deserialize_over(&flavor_str)?;
+	preset = error_with_input(preset.deserialize_over_with(theme), &theme_str)?;
+
+	*THEME.write() = preset.reshape(light)?;
 	Ok(())
 }
 

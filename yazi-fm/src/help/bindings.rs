@@ -17,18 +17,20 @@ impl Widget for Bindings<'_> {
 			return;
 		}
 
+		let theme = THEME.read();
+
 		// On
 		let col1: Vec<_> =
-			bindings.iter().map(|c| ListItem::new(c.on()).style(THEME.help.on)).collect();
+			bindings.iter().map(|c| ListItem::new(c.on()).style(theme.help.on)).collect();
 
 		// Run
 		let col2: Vec<_> =
-			bindings.iter().map(|c| ListItem::new(c.run()).style(THEME.help.run)).collect();
+			bindings.iter().map(|c| ListItem::new(c.run()).style(theme.help.run)).collect();
 
 		// Desc
 		let col3: Vec<_> = bindings
 			.iter()
-			.map(|c| ListItem::new(c.desc().unwrap_or("-".into())).style(THEME.help.desc))
+			.map(|c| ListItem::new(c.desc().unwrap_or("-".into())).style(theme.help.desc))
 			.collect();
 
 		let chunks = layout::Layout::horizontal([
@@ -41,7 +43,7 @@ impl Widget for Bindings<'_> {
 		let cursor = self.core.help.rel_cursor() as u16;
 		buf.set_style(
 			Rect { x: area.x, y: area.y + cursor, width: area.width, height: 1 },
-			THEME.help.hovered,
+			theme.help.hovered,
 		);
 
 		List::new(col1).render(chunks[0], buf);

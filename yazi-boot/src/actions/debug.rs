@@ -28,7 +28,7 @@ impl Actions {
 		writeln!(s, "    Theme            : {}", Self::config_state("theme.toml"))?;
 		writeln!(s, "    VFS              : {}", Self::config_state("vfs.toml"))?;
 		writeln!(s, "    Package          : {}", Self::config_state("package.toml"))?;
-		writeln!(s, "    Dark/light flavor: {:?} / {:?}", THEME.flavor.dark, THEME.flavor.light)?;
+		writeln!(s, "    Dark/light flavor: {:?} / {:?}", THEME.read().flavor.dark, THEME.read().flavor.light)?;
 
 		writeln!(s, "\nEmulator")?;
 		writeln!(s, "    TERM                : {:?}", env::var_os("TERM"))?;

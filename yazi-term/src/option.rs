@@ -7,6 +7,6 @@ pub(super) struct TermOption {
 
 impl Default for TermOption {
 	fn default() -> Self {
-		Self { bg: THEME.app.bg_color(), mouse: !YAZI.mgr.mouse_events.get().is_empty() }
+		Self { bg: THEME.read().app.bg_color(), mouse: !YAZI.mgr.mouse_events.get().is_empty() }
 	}
 }

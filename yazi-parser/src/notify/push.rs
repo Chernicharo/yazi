@@ -46,19 +46,19 @@ pub enum PushLevel {
 }
 
 impl PushLevel {
-	pub fn icon(self) -> &'static str {
+	pub fn icon(self) -> String {
 		match self {
-			Self::Info => &THEME.notify.icon_info,
-			Self::Warn => &THEME.notify.icon_warn,
-			Self::Error => &THEME.notify.icon_error,
+			Self::Info => THEME.read().notify.icon_info.clone(),
+			Self::Warn => THEME.read().notify.icon_warn.clone(),
+			Self::Error => THEME.read().notify.icon_error.clone(),
 		}
 	}
 
 	pub fn style(self) -> Style {
 		match self {
-			Self::Info => THEME.notify.title_info,
-			Self::Warn => THEME.notify.title_warn,
-			Self::Error => THEME.notify.title_error,
+			Self::Info => THEME.read().notify.title_info,
+			Self::Warn => THEME.read().notify.title_warn,
+			Self::Error => THEME.read().notify.title_error,
 		}
 	}
 }

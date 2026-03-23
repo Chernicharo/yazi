@@ -47,6 +47,7 @@ impl<'a> Executor<'a> {
 		on!(update_progress);
 		on!(deprecate);
 		on!(quit);
+		on!(theme);
 
 		match &*action.name {
 			"resize" => act!(app:resize, cx, crate::Root::reflow as fn(_) -> _),

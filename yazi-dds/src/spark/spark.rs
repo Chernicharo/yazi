@@ -20,6 +20,7 @@ pub enum Spark<'a> {
 	AppResize(yazi_parser::app::ReflowOpt),
 	AppResume(yazi_parser::app::ResumeOpt),
 	AppStop(yazi_parser::app::StopOpt),
+	AppTheme(yazi_parser::app::ThemeOpt),
 	AppTitle(yazi_parser::app::TitleOpt),
 	AppUpdateProgress(yazi_parser::app::UpdateProgressOpt),
 
@@ -202,6 +203,7 @@ impl<'a> IntoLua for Spark<'a> {
 			Self::AppResize(b) => b.into_lua(lua),
 			Self::AppResume(b) => b.into_lua(lua),
 			Self::AppStop(b) => b.into_lua(lua),
+			Self::AppTheme(b) => b.into_lua(lua),
 			Self::AppTitle(b) => b.into_lua(lua),
 			Self::AppUpdateProgress(b) => b.into_lua(lua),
 
@@ -370,6 +372,7 @@ try_from_spark!(yazi_parser::app::QuitOpt, app:quit, mgr:quit);
 try_from_spark!(yazi_parser::app::ReflowOpt, app:reflow, app:resize);
 try_from_spark!(yazi_parser::app::ResumeOpt, app:resume);
 try_from_spark!(yazi_parser::app::StopOpt, app:stop);
+try_from_spark!(yazi_parser::app::ThemeOpt, app:theme);
 try_from_spark!(yazi_parser::app::TitleOpt, app:title);
 try_from_spark!(yazi_parser::app::UpdateProgressOpt, app:update_progress);
 try_from_spark!(yazi_parser::cmp::CloseOpt, cmp:close);

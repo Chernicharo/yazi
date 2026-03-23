@@ -17,10 +17,11 @@ impl Widget for Confirm<'_> {
 
 		yazi_widgets::Clear.render(area, buf);
 
+		let theme = THEME.read();
 		Block::bordered()
 			.border_type(BorderType::Rounded)
-			.border_style(THEME.confirm.border)
-			.title(confirm.title.clone().style(THEME.confirm.title.derive(confirm.title.style)))
+			.border_style(theme.confirm.border)
+			.title(confirm.title.clone().style(theme.confirm.title.derive(confirm.title.style)))
 			.title_alignment(Alignment::Center)
 			.render(area, buf);
 

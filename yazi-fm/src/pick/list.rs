@@ -26,11 +26,12 @@ impl Widget for List<'_> {
 
 		// List content
 		let inner = area.inner(Margin::new(1, 0));
+		let theme = THEME.read();
 		let items = pick.window().map(|(i, v)| {
 			if i == pick.cursor {
-				ListItem::new(format!(" {v}")).style(THEME.pick.active)
+				ListItem::new(format!(" {v}")).style(theme.pick.active)
 			} else {
-				ListItem::new(format!("  {v}")).style(THEME.pick.inactive)
+				ListItem::new(format!("  {v}")).style(theme.pick.inactive)
 			}
 		});
 		Widget::render(ratatui::widgets::List::new(items), inner, buf);

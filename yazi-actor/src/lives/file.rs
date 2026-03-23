@@ -89,7 +89,7 @@ impl UserData for File {
 		methods.add_method("icon", |_, me, ()| {
 			use yazi_binding::Icon;
 			// TODO: use a cache
-			Ok(yazi_config::THEME.icon.matches(me, me.is_hovered()).map(Icon::from))
+			Ok(yazi_config::THEME.read().icon.matches(me, me.is_hovered()).map(|i| Icon::from(i.clone())))
 		});
 		methods.add_method("size", |_, me, ()| {
 			Ok(if me.is_dir() { me.folder.files.sizes.get(&me.urn()).copied() } else { Some(me.len) })
@@ -111,7 +111,7 @@ impl UserData for File {
 		methods.add_method("style", |lua, me, ()| {
 			lua.named_registry_value::<AnyUserData>("cx")?.borrow_scoped(|core: &yazi_core::Core| {
 				let mime = core.mgr.mimetype.get(&me.url).unwrap_or_default();
-				THEME.filetype.iter().find(|&x| x.matches(me, mime)).map(|x| Style::from(x.style))
+				THEME.read().filetype.iter().find(|&x| x.matches(me, mime)).map(|x| Style::from(x.style))
 			})
 		});
 		methods.add_method("is_yanked", |lua, me, ()| {

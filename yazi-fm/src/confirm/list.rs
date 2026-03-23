@@ -15,8 +15,10 @@ impl Widget for List<'_> {
 		// List content area
 		let inner = area.inner(Margin::new(2, 0));
 
+		let theme = THEME.read();
+
 		// Bottom border
-		let block = Block::new().borders(Borders::BOTTOM).border_style(THEME.confirm.border);
+		let block = Block::new().borders(Borders::BOTTOM).border_style(theme.confirm.border);
 		block.clone().render(area.inner(Margin::new(1, 0)), buf);
 
 		let list = self
@@ -26,7 +28,7 @@ impl Widget for List<'_> {
 			.clone()
 			.scroll((self.core.confirm.offset as u16, 0))
 			.block(block)
-			.style(THEME.confirm.list)
+			.style(theme.confirm.list)
 			.wrap(Wrap { trim: false });
 
 		// Vertical scrollbar

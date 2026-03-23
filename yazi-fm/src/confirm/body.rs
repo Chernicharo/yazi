@@ -18,9 +18,11 @@ impl Widget for Body<'_> {
 		// Inner area
 		let inner = area.inner(Margin::new(1, 0));
 
+		let theme = THEME.read();
+
 		// Border
 		let block = if self.border {
-			Block::new().borders(Borders::BOTTOM).border_style(THEME.confirm.border)
+			Block::new().borders(Borders::BOTTOM).border_style(theme.confirm.border)
 		} else {
 			Block::new()
 		};
@@ -30,7 +32,7 @@ impl Widget for Body<'_> {
 			.clone()
 			.alignment(ratatui::layout::Alignment::Center)
 			.block(block)
-			.style(THEME.confirm.body.derive(Styled::style(&confirm.body)))
+			.style(theme.confirm.body.derive(Styled::style(&confirm.body)))
 			.render(inner, buf);
 	}
 }
